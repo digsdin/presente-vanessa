@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Vanessa, com amor</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#0f0508',
+                        darkCard: 'rgba(255, 255, 255, 0.05)',
+                        amor: {
+                            light: '#ffe4e6',
+                            DEFAULT: '#e11d48',
+                            dark: '#9f1239',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0a0305, #1c0811, #0a0305);
+            background-attachment: fixed;
+            color: #fce7f3;
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        .font-cursive { font-family: 'Dancing Script', cursive; }
+
+        ::-webkit-scrollbar { width: 0px; background: transparent; }
+
+        /* TELA DE INTRODUÇÃO */
+        #intro-screen {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #0f0508, #260a16);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 50;
+            transition: opacity 1.5s ease, visibility 1.5s ease;
+        }
+
+        .envelope-container {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            cursor: pointer;
+            transition: transform 0.4s ease;
+        }
+
+        .envelope-container:hover { transform: scale(1.02); }
+
+        .envelope-back {
+            position: absolute;
+            inset: 0;
+            background: #6e1026;
+            border-radius: 8px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            z-index: 1;
+        }
+
+        .envelope-letter {
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            background: #fff0f3;
+            border-radius: 6px;
+            z-index: 2;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; color: #881337;
+            transition: transform 1s ease 0.5s;
+        }
+
+        .envelope-front {
+            position: absolute; inset: 0; z-index: 3;
+            width: 0; height: 0; 
+            border-left: 160px solid #881337; border-right: 160px solid #881337;
+            border-bottom: 120px solid #881337; border-top: 100px solid transparent;
+            border-radius: 0 0 8px 8px;
+        }
+
+        .envelope-flap {
+            position: absolute; top: 0; left: 0; z-index: 4;
+            width: 0; height: 0;
+            border-left: 160px solid transparent; border-right: 160px solid transparent;
+            border-top: 130px solid #9f1239;
+            transform-origin: top;
+            transition: transform 0.8s ease, z-index 0s ease 0.4s;
+            filter: drop-shadow(0 5px 5px rgba(0,0,0,0.3));
+        }
+
+        .wax-seal {
+            position: absolute; top: 130px; left: 50%; transform: translate(-50%, -50%);
+            width: 45px; height: 45px; background: #e11d48; border-radius: 50%; z-index: 5;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5), inset 0 0 10px rgba(0,0,0,0.3);
+            transition: opacity 0.3s ease;
+        }
+
+        .envelope-container.open .envelope-flap { transform: rotateX(180deg); z-index: 1; }
+        .envelope-container.open .wax-seal { opacity: 0; }
+        .envelope-container.open .envelope-letter { transform: translateY(-120px); }
+
+        /* CONTEÚDO PRINCIPAL */
+        #main-content {
+            opacity: 0; visibility: hidden; transition: opacity 2s ease; position: relative;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .reveal {
+            opacity: 0; transform: translateY(50px);
+            transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        .foto-card { transition: transform 0.5s ease, box-shadow 0.5s ease; cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.1); }
+        .foto-card:hover { transform: scale(1.05) translateY(-10px); box-shadow: 0 20px 40px rgba(225, 29, 72, 0.3); border-color: rgba(225, 29, 72, 0.5); }
+
+        /* Contador */
+        .contador-item {
+            background: rgba(225, 29, 72, 0.1); border: 1px solid rgba(225, 29, 72, 0.3);
+            border-radius: 12px; padding: 15px; min-width: 80px; text-align: center;
+        }
+        .contador-numero {
+            font-size: 2rem; font-weight: 600; color: #fce7f3; text-shadow: 0 0 10px rgba(225, 29, 72, 0.5); font-family: monospace;
+        }
+        .contador-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: #fda4af; margin-top: 5px; }
+
+        /* Corações / Partículas / Loading */
+        .heart {
+            position: fixed; color: rgba(225, 29, 72, 0.3); pointer-events: none; z-index: 0;
+            animation: floatUp 8s linear infinite; filter: drop-shadow(0 0 10px rgba(225, 29, 72, 0.2));
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.5) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.2) rotate(360deg); opacity: 0; }
+        }
+
+        .particle { position: absolute; pointer-events: none; border-radius: 50%; animation: explode 1s ease-out forwards; }
+        @keyframes explode {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+        }
+
+        .glow-btn { animation: pulseGlow 2s infinite; }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(225, 29, 72, 0.5); transform: scale(1); }
+            50% { box-shadow: 0 0 40px rgba(225, 29, 72, 0.8); transform: scale(1.05); }
+        }
+
+        .heartbeat-loader {
+            font-size: 4rem;
+            animation: heartbeat 1s infinite;
+            filter: drop-shadow(0 0 20px rgba(225, 29, 72, 0.8));
+        }
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.3); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.3); }
+            60% { transform: scale(1); }
+        }
+        
+        /* Ajuste para imagens manterem a proporção */
+        .img-fit {
+            object-position: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- INTRODUÇÃO (ENVELOPE) -->
+    <div id="intro-screen">
+        <p class="font-cursive text-3xl md:text-4xl text-rose-200 mb-10 text-center px-4 animate-pulse">
+            Tenho um presente para você...
+        </p>
+        <div class="envelope-container" id="envelope" onclick="openEnvelope()">
+            <div class="envelope-back"></div>
+            <div class="envelope-letter">
+                <span class="text-4xl mb-2">❤️</span>
+                <span class="font-cursive text-2xl font-bold">Para: Vanessa</span>
+            </div>
+            <div class="envelope-front"></div>
+            <div class="envelope-flap"></div>
+            <div class="wax-seal">V</div>
+        </div>
+        <p class="text-gray-400 mt-12 text-sm tracking-widest uppercase">Toque no envelope para abrir</p>
+    </div>
+
+    <!-- CONTEÚDO -->
+    <div id="main-content">
+        <div id="hearts-container" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+
+        <main class="relative z-10 flex flex-col items-center">
+            
+            <section class="min-h-[70vh] w-full flex flex-col justify-center items-center text-center p-6 relative">
+                <h1 class="font-cursive text-5xl md:text-7xl text-amor mb-6 drop-shadow-[0_0_15px_rgba(225,29,72,0.4)] reveal">Feliz Dia dos Namorados!</h1>
+                <p class="text-lg md:text-xl text-rose-200 max-w-lg mb-10 reveal font-light tracking-wide" style="transition-delay: 200ms;">
+                    Uma lembrança digital para a mulher da minha vida, minha parceira e a melhor mãe do mundo.
+                </p>
+            </section>
+
+            <!-- CONTADOR -->
+            <section id="contador" class="w-full max-w-4xl px-6 py-10 text-center relative z-20">
+                <div class="glass-card p-8 rounded-3xl reveal relative border-t-2 border-amor/50">
+                    <h2 class="font-cursive text-3xl md:text-4xl text-rose-200 mb-8">Nossa história começou há...</h2>
+                    
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <div class="contador-item"><div class="contador-numero" id="anos">0</div><div class="contador-label">Anos</div></div>
+                        <div class="contador-item"><div class="contador-numero" id="meses">0</div><div class="contador-label">Meses</div></div>
+                        <div class="contador-item"><div class="contador-numero" id="dias">0</div><div class="contador-label">Dias</div></div>
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-4 mt-4">
+                        <div class="contador-item"><div class="contador-numero" id="horas">0</div><div class="contador-label">Horas</div></div>
+                        <div class="contador-item"><div class="contador-numero" id="minutos">0</div><div class="contador-label">Minutos</div></div>
+                        <div class="contador-item"><div class="contador-numero" id="segundos">0</div><div class="contador-label">Segundos</div></div>
+                    </div>
+                    <p class="text-rose-300 mt-8 font-light italic text-sm">Desde 30 de Maio de 2022</p>
+                </div>
+            </section>
+
+            <!-- HISTÓRIA -->
+            <section id="historia" class="w-full max-w-4xl px-6 py-20 text-center">
+                <h2 class="font-cursive text-4xl md:text-5xl text-rose-300 mb-10 reveal">Nossa história</h2>
+                <div class="glass-card p-8 md:p-12 rounded-3xl reveal relative text-left space-y-6">
+                    <p class="text-gray-300 leading-relaxed text-base md:text-lg font-light">
+                        Quando nos conhecemos, eu já sentia que havia algo especial entre nós — mas nem tudo foi fácil no começo. Tivemos nossos momentos de incerteza, de distância e de dúvida. Foram dias difíceis, em que precisamos aprender a confiar um no outro, a ter paciência e a escolher ficar, mesmo quando parecia mais simples desistir.
+                    </p>
+                    <p class="text-gray-300 leading-relaxed text-base md:text-lg font-light">
+                        E foi justamente nesses momentos que nosso amor mostrou do que era feito. Superamos obstáculo após obstáculo — cada um nos tornou mais fortes, mais unidos e mais certos de que estávamos no caminho certo. Não foi sorte. Foi escolha, todos os dias.
+                    </p>
+                    <p class="text-gray-300 leading-relaxed text-base md:text-lg font-light">
+                        Depois veio a maior surpresa da nossa vida: a gravidez do Gael. Lembro como ficamos sem palavras, com o coração acelerado e a cabeça cheia de emoções. Medo, alegria, incerteza e um amor imenso — tudo ao mesmo tempo. Mas enfrentamos aquilo juntos, de mãos dadas, e transformamos aquela surpresa no presente mais lindo que já recebemos.
+                    </p>
+                    <p class="text-gray-300 leading-relaxed text-base md:text-lg font-light">
+                        Desde então, enfrentamos mais desafios do que eu poderia imaginar. Houve noites difíceis, decisões pes, cansaço e lágrimas. Mas em nenhum momento nosso amor deixou de prevalecer. Ele sempre esteve acima de qualquer adversidade — nos sustentou, nos curou e nos fez continuar.
+                    </p>
+                    <p class="text-gray-300 leading-relaxed text-base md:text-lg font-light">
+                        Hoje, olho para nós e vejo uma família de verdade sendo construída: um lar cheio de amor, de risadas, de cuidado e de sonhos compartilhados. Você, eu e o Gael — três corações batendo no mesmo ritmo, crescendo juntos a cada dia.
+                    </p>
+                    <p class="text-rose-200 leading-relaxed text-base md:text-lg font-light italic text-center pt-2">
+                        E essa história está longe de acabar, Vanessa. Ainda vamos crescer, evoluir e construir muito mais — sempre juntos, sempre unidos. Eu não trocaria nenhum capítulo do que vivemos. Você é, e sempre será, o amor da minha vida.
+                    </p>
+                </div>
+            </section>
+
+            <!-- FOTOS: EU E VOCÊ (2 FOTOS) -->
+            <section id="nos" class="w-full max-w-4xl px-6 py-20 text-center">
+                <h2 class="font-cursive text-4xl md:text-5xl text-rose-300 mb-12 reveal">Eu e Você</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-2xl mx-auto">
+                    <!-- FOTO 1 -->
+                    <div class="foto-card reveal glass-card p-3 rounded-2xl">
+                        <img src="juntos.jpg" alt="Nós dois" class="w-full h-80 object-cover img-fit rounded-xl filter brightness-90 hover:brightness-110 transition-all">
+                        <p class="font-cursive text-3xl mt-4 text-rose-200">Nós dois</p>
+                    </div>
+                    <!-- FOTO 2 -->
+                    <div class="foto-card reveal glass-card p-3 rounded-2xl" style="transition-delay: 150ms;">
+                        <img src="vanessa.webp" alt="Minha parceira" class="w-full h-80 object-cover img-fit rounded-xl filter brightness-90 hover:brightness-110 transition-all">
+                        <p class="font-cursive text-3xl mt-4 text-rose-200">Minha parceira</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FOTOS: GAEL (3 FOTOS) -->
+            <section id="gael" class="w-full max-w-5xl px-6 py-20 text-center mb-10">
+                <h2 class="font-cursive text-4xl md:text-5xl text-rose-300 mb-6 reveal">Nosso Maior Presente</h2>
+                <p class="text-gray-300 text-lg max-w-2xl mx-auto mb-12 reveal font-light">
+                    E como se não bastasse todo o amor que já tínhamos, o Gael chegou para multiplicar tudo. Ver a nossa família crescer e ver a mãe maravilhosa que você se tornou é o meu maior orgulho.
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+                    <!-- FOTO GAEL 1 -->
+                    <div class="foto-card reveal glass-card p-3 rounded-2xl border-blue-900/30">
+                        <img src="comendo.jpg" alt="Gael comendo" class="w-full h-72 object-cover img-fit rounded-xl filter brightness-90 hover:brightness-110 transition-all">
+                        <p class="font-cursive text-2xl mt-4 text-blue-200">Nosso menino</p>
+                    </div>
+                    <!-- FOTO GAEL 2 -->
+                    <div class="foto-card reveal glass-card p-3 rounded-2xl border-blue-900/30" style="transition-delay: 150ms;">
+                        <img src="careta.jpg" alt="Gael lanchando" class="w-full h-72 object-cover img-fit rounded-xl filter brightness-90 hover:brightness-110 transition-all">
+                        <p class="font-cursive text-2xl mt-4 text-blue-200">Alegria da casa</p>
+                    </div>
+                    <!-- FOTO GAEL 3 -->
+                    <div class="foto-card reveal glass-card p-3 rounded-2xl border-blue-900/30" style="transition-delay: 300ms;">
+                        <img src="dormindo.jpg" alt="Gael dormindo" class="w-full h-72 object-cover img-fit rounded-xl filter brightness-90 hover:brightness-110 transition-all">
+                        <p class="font-cursive text-2xl mt-4 text-blue-200">Nossa paz</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SURPRESA FINAL -->
+            <section id="final" class="min-h-[70vh] w-full flex flex-col justify-center items-center text-center px-6 relative mb-20 reveal">
+                
+                <!-- Botão inicial -->
+                <div id="final-content" class="transition-all duration-1000 flex flex-col items-center">
+                    <p class="font-cursive text-3xl md:text-5xl text-rose-200 mb-10">E a nossa história continua...</p>
+                    <button id="btn-surpresa" onclick="revelarSurpresa(event)" class="glow-btn bg-amor-dark text-white rounded-full w-24 h-24 flex items-center justify-center text-4xl shadow-lg border-2 border-amor focus:outline-none">
+                        ❤️
+                    </button>
+                    <p class="text-gray-500 mt-6 text-sm tracking-widest uppercase">Toque no coração</p>
+                </div>
+
+                <!-- Tela de Loading Misteriosa -->
+                <div id="loading-surpresa" class="hidden absolute inset-0 flex flex-col justify-center items-center transition-opacity duration-1000 opacity-0">
+                    <div class="heartbeat-loader mb-8">❤️</div>
+                    <p id="texto-loader" class="text-rose-300 text-lg md:text-xl font-light tracking-wide animate-pulse">Acessando memórias...</p>
+                </div>
+
+                <!-- Mensagem Final -->
+                <div id="mensagem-final" class="hidden absolute inset-0 flex flex-col justify-center items-center opacity-0 transition-opacity duration-1000">
+                    <h3 class="font-cursive text-5xl md:text-7xl text-amor mb-4 drop-shadow-[0_0_20px_rgba(225,29,72,0.6)]">Eu amo vocês!</h3>
+                    <p class="text-rose-200 text-xl md:text-2xl font-light mb-8">Obrigado por ser o amor da minha vida.</p>
+                    <div class="w-24 h-[1px] bg-rose-500/50 mb-6"></div>
+                    <p class="font-cursive text-4xl text-rose-100">Com amor, Digs.</p>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        // --- 1. Envelope ---
+        let envelopeAberto = false;
+        function openEnvelope() {
+            if (envelopeAberto) return;
+            envelopeAberto = true;
+            document.getElementById('envelope').classList.add('open');
+            setTimeout(() => {
+                document.getElementById('intro-screen').style.opacity = '0';
+                document.getElementById('intro-screen').style.visibility = 'hidden';
+                document.getElementById('main-content').style.visibility = 'visible';
+                document.getElementById('main-content').style.opacity = '1';
+                iniciarCoracoes();
+                verificarVisibilidade();
+                iniciarContador(); 
+            }, 1800);
+        }
+
+        // --- 2. Contador (30/MAIO/2022) ---
+        function iniciarContador() {
+            // Mês 4 representa Maio (Janeiro = 0)
+            const dataInicio = new Date(2022, 4, 30, 0, 0, 0);
+
+            function atualizarContador() {
+                const agora = new Date();
+                let diff = agora - dataInicio;
+                const msPorSegundo = 1000, msPorMinuto = msPorSegundo * 60, msPorHora = msPorMinuto * 60, msPorDia = msPorHora * 24;
+
+                let anos = agora.getFullYear() - dataInicio.getFullYear();
+                let meses = agora.getMonth() - dataInicio.getMonth();
+                let diasDeDiferenca = agora.getDate() - dataInicio.getDate();
+
+                if (diasDeDiferenca < 0) {
+                    meses--;
+                    const ultimoDiaMesAnterior = new Date(agora.getFullYear(), agora.getMonth(), 0).getDate();
+                    diasDeDiferenca += ultimoDiaMesAnterior;
+                }
+                if (meses < 0) { anos--; meses += 12; }
+
+                const tempoRestanteNoDia = diff % msPorDia;
+                const horas = Math.floor(tempoRestanteNoDia / msPorHora);
+                const minutos = Math.floor((tempoRestanteNoDia % msPorHora) / msPorMinuto);
+                const segundos = Math.floor((tempoRestanteNoDia % msPorMinuto) / msPorSegundo);
+
+                document.getElementById('anos').innerText = anos;
+                document.getElementById('meses').innerText = meses;
+                document.getElementById('dias').innerText = diasDeDiferenca;
+                document.getElementById('horas').innerText = horas.toString().padStart(2, '0');
+                document.getElementById('minutos').innerText = minutos.toString().padStart(2, '0');
+                document.getElementById('segundos').innerText = segundos.toString().padStart(2, '0');
+            }
+            atualizarContador(); setInterval(atualizarContador, 1000);
+        }
+
+        // --- 3. Scroll Reveal ---
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) { entry.target.classList.add('active'); observer.unobserve(entry.target); }
+            });
+        }, { threshold: 0.15, rootMargin: "0px 0px -50px 0px" });
+
+        revealElements.forEach(el => revealOnScroll.observe(el));
+        function verificarVisibilidade() { revealElements.forEach(el => { const rect = el.getBoundingClientRect(); if (rect.top < window.innerHeight) el.classList.add('active'); }); }
+
+        // --- 4. Corações Background ---
+        function iniciarCoracoes() {
+            setInterval(() => {
+                const heart = document.createElement('div'); heart.classList.add('heart');
+                heart.innerText = ['❤️', '💖', '✨', '💕'][Math.floor(Math.random() * 4)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.transform = `scale(${Math.random() * 1 + 0.5})`;
+                heart.style.animationDuration = Math.random() * 4 + 6 + 's';
+                heart.style.opacity = Math.random() * 0.5 + 0.2;
+                document.getElementById('hearts-container').appendChild(heart);
+                setTimeout(() => heart.remove(), 10000);
+            }, 600);
+        }
+
+        // --- 5. Surpresa Final com Loading ---
+        function revelarSurpresa(event) {
+            const finalContent = document.getElementById('final-content');
+            const loadingSurpresa = document.getElementById('loading-surpresa');
+            const mensagemFinal = document.getElementById('mensagem-final');
+            const textoLoader = document.getElementById('texto-loader');
+            const btnRect = event.target.getBoundingClientRect();
+            
+            const originX = btnRect.left + btnRect.width / 2;
+            const originY = btnRect.top + btnRect.height / 2;
+
+            // Fade out do botão
+            finalContent.style.opacity = '0';
+
+            setTimeout(() => {
+                finalContent.style.display = 'none';
+                
+                // Mostra Loading
+                loadingSurpresa.classList.remove('hidden');
+                setTimeout(() => loadingSurpresa.style.opacity = '1', 50);
+
+                // Textos do suspense
+                const textosSuspense = [
+                    "Acessando as melhores memórias...",
+                    "Processando o tamanho do meu amor...",
+                    "Preparando algo especial...",
+                    "Quase lá..."
+                ];
+                let indexTexto = 0;
+                const intervaloTextos = setInterval(() => {
+                    indexTexto++;
+                    if (indexTexto < textosSuspense.length) {
+                        textoLoader.innerText = textosSuspense[indexTexto];
+                    }
+                }, 1200);
+
+                // Após 5 segundos, oculta loading e mostra a explosão final
+                setTimeout(() => {
+                    clearInterval(intervaloTextos);
+                    loadingSurpresa.style.opacity = '0';
+                    
+                    setTimeout(() => {
+                        loadingSurpresa.classList.add('hidden');
+                        criarExplosao(originX, originY);
+                        
+                        mensagemFinal.classList.remove('hidden');
+                        setTimeout(() => {
+                            mensagemFinal.style.opacity = '1';
+                        }, 100);
+                    }, 1000); // tempo do fade out do loading
+                }, 5000); // 5 segundos de suspense
+                
+            }, 1000); // tempo do fade out do botão
+        }
+
+        function criarExplosao(x, y) {
+            const cores = ['#e11d48', '#fce7f3', '#9f1239', '#fda4af'];
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div'); particle.classList.add('particle');
+                particle.innerText = Math.random() > 0.5 ? '❤️' : '✨';
+                particle.style.color = cores[Math.floor(Math.random() * cores.length)];
+                particle.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                particle.style.left = x + 'px'; particle.style.top = y + 'px';
+                const angle = Math.random() * Math.PI * 2, velocity = 50 + Math.random() * 150;
+                particle.style.setProperty('--tx', `${Math.cos(angle) * velocity}px`);
+                particle.style.setProperty('--ty', `${Math.sin(angle) * velocity}px`);
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), 1000);
+            }
+        }
+    </script>
+</body>
+</html>
