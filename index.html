@@ -413,6 +413,16 @@
             font-family: 'Poppins', sans-serif;
             font-weight: 400;
         }
+        @media (max-width: 350px) {
+            .envelope-container {
+                transform: scale(0.85);
+            }
+        }
+        @media (max-width: 640px) {
+            .vintage-paper {
+                padding: 1.5rem !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -519,17 +529,23 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-2xl mx-auto">
                     <!-- FOTO 1 -->
                     <div class="foto-card reveal glass-card p-3 rounded-2xl">
-                        <img src="juntos.jpg" alt="Nós dois" class="w-full h-80 object-cover img-fit rounded-xl filter brightness-90 hover:brightness-110 transition-all">
+                        <div class="relative overflow-hidden rounded-xl h-80 flex items-center justify-center bg-black/20">
+                            <div class="absolute inset-0 bg-cover bg-center filter blur-xl scale-110 opacity-30" style="background-image: url('juntos.jpg');"></div>
+                            <img src="juntos.jpg" alt="Nós dois" class="relative z-10 max-w-full max-h-full object-contain rounded-xl filter brightness-90 hover:brightness-110 transition-all">
+                        </div>
                         <p class="font-cursive text-3xl mt-4 text-rose-200">Nós dois</p>
                     </div>
                     <!-- FOTO 2 -->
                     <div class="foto-card reveal glass-card p-3 rounded-2xl" style="transition-delay: 150ms;">
-                        <img src="vanessa.webp" alt="Minha parceira" class="w-full h-80 object-cover img-fit rounded-xl filter brightness-90 hover:brightness-110 transition-all">
+                        <div class="relative overflow-hidden rounded-xl h-80 flex items-center justify-center bg-black/20">
+                            <div class="absolute inset-0 bg-cover bg-center filter blur-xl scale-110 opacity-30" style="background-image: url('vanessa.webp');"></div>
+                            <img src="vanessa.webp" alt="Minha parceira" class="relative z-10 max-w-full max-h-full object-contain rounded-xl filter brightness-90 hover:brightness-110 transition-all">
+                        </div>
                         <p class="font-cursive text-3xl mt-4 text-rose-200">Minha parceira</p>
                     </div>
                 </div>
             </section>
-
+ 
             <!-- FOTOS: GAEL (3 FOTOS) -->
             <section id="gael" class="w-full max-w-5xl px-6 py-20 text-center mb-10">
                 <h2 class="font-cursive text-4xl md:text-5xl text-rose-300 mb-6 reveal">Nosso Maior Presente</h2>
@@ -539,17 +555,26 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
                     <!-- FOTO GAEL 1 -->
                     <div class="foto-card reveal glass-card p-3 rounded-2xl border-blue-900/30">
-                        <img src="comendo.jpg" alt="Gael comendo" class="w-full h-72 object-cover img-fit rounded-xl filter brightness-90 hover:brightness-110 transition-all">
+                        <div class="relative overflow-hidden rounded-xl h-72 flex items-center justify-center bg-black/20">
+                            <div class="absolute inset-0 bg-cover bg-center filter blur-xl scale-110 opacity-30" style="background-image: url('comendo.jpg');"></div>
+                            <img src="comendo.jpg" alt="Gael comendo" class="relative z-10 max-w-full max-h-full object-contain rounded-xl filter brightness-90 hover:brightness-110 transition-all">
+                        </div>
                         <p class="font-cursive text-2xl mt-4 text-blue-200">Nosso menino</p>
                     </div>
                     <!-- FOTO GAEL 2 -->
                     <div class="foto-card reveal glass-card p-3 rounded-2xl border-blue-900/30" style="transition-delay: 150ms;">
-                        <img src="careta.jpg" alt="Gael lanchando" class="w-full h-72 object-cover img-fit rounded-xl filter brightness-90 hover:brightness-110 transition-all">
+                        <div class="relative overflow-hidden rounded-xl h-72 flex items-center justify-center bg-black/20">
+                            <div class="absolute inset-0 bg-cover bg-center filter blur-xl scale-110 opacity-30" style="background-image: url('careta.jpg');"></div>
+                            <img src="careta.jpg" alt="Gael lanchando" class="relative z-10 max-w-full max-h-full object-contain rounded-xl filter brightness-90 hover:brightness-110 transition-all">
+                        </div>
                         <p class="font-cursive text-2xl mt-4 text-blue-200">Alegria da casa</p>
                     </div>
                     <!-- FOTO GAEL 3 -->
                     <div class="foto-card reveal glass-card p-3 rounded-2xl border-blue-900/30" style="transition-delay: 300ms;">
-                        <img src="dormindo.jpg" alt="Gael dormindo" class="w-full h-72 object-cover img-fit rounded-xl filter brightness-90 hover:brightness-110 transition-all">
+                        <div class="relative overflow-hidden rounded-xl h-72 flex items-center justify-center bg-black/20">
+                            <div class="absolute inset-0 bg-cover bg-center filter blur-xl scale-110 opacity-30" style="background-image: url('dormindo.jpg');"></div>
+                            <img src="dormindo.jpg" alt="Gael dormindo" class="relative z-10 max-w-full max-h-full object-contain rounded-xl filter brightness-90 hover:brightness-110 transition-all">
+                        </div>
                         <p class="font-cursive text-2xl mt-4 text-blue-200">Nossa paz</p>
                     </div>
                 </div>
@@ -996,14 +1021,16 @@
                     if (e.touches[0]) {
                         scratch(e.touches[0].clientX, e.touches[0].clientY);
                     }
-                }, { passive: true });
+                    e.preventDefault();
+                }, { passive: false });
                 
                 canvas.addEventListener('touchmove', (e) => {
                     if (!isDrawing) return;
                     if (e.touches[0]) {
                         scratch(e.touches[0].clientX, e.touches[0].clientY);
                     }
-                }, { passive: true });
+                    e.preventDefault();
+                }, { passive: false });
                 
                 canvas.addEventListener('touchend', () => {
                     isDrawing = false;
@@ -1024,13 +1051,15 @@
             'dormindo.jpg': '“Nossa paz – Ver você e o Gael dormindo tranquilos é a minha definição mais sincera de paz, de lar e de felicidade.”'
         };
 
-        document.querySelectorAll('.foto-card img').forEach(img => {
-            img.addEventListener('click', function(e) {
-                const srcParts = this.src.split('/');
+        document.querySelectorAll('.foto-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                const img = this.querySelector('img');
+                if (!img) return;
+                const srcParts = img.src.split('/');
                 const filename = srcParts[srcParts.length - 1];
                 
-                lightboxImg.src = this.src;
-                lightboxCaption.innerText = legendasFotos[filename] || this.alt;
+                lightboxImg.src = img.src;
+                lightboxCaption.innerText = legendasFotos[filename] || img.alt;
                 
                 lightbox.classList.add('active');
                 document.body.style.overflow = 'hidden';
