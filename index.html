@@ -661,98 +661,7 @@
             transform: scale(1.1);
         }
 
-        /* WhatsApp Player */
-        .wa-player {
-            max-width: 450px;
-            width: 100%;
-            margin: 0 auto;
-            background: #1f0b14;
-            border: 1px solid rgba(225, 29, 72, 0.25);
-            border-radius: 20px;
-            padding: 12px 16px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            position: relative;
-            overflow: hidden;
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-        }
-        .wa-avatar {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            background: #4e1428;
-            border: 1.5px solid #e11d48;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            overflow: hidden;
-        }
-        .wa-play-btn {
-            background: none;
-            border: none;
-            color: #e11d48;
-            cursor: pointer;
-            padding: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            width: 32px;
-            height: 32px;
-            transition: transform 0.2s ease;
-        }
-        .wa-play-btn:hover {
-            transform: scale(1.1);
-        }
-        .wa-body {
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-        .wa-track {
-            height: 6px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 3px;
-            position: relative;
-            cursor: pointer;
-        }
-        .wa-progress {
-            position: absolute;
-            top: 0; left: 0; height: 100%;
-            background: #00a884;
-            border-radius: 3px;
-            width: 0%;
-            transition: width 0.1s linear;
-        }
-        .wa-pin {
-            position: absolute;
-            top: 50%;
-            right: 0;
-            transform: translate(50%, -50%);
-            width: 12px;
-            height: 12px;
-            background: #00a884;
-            border-radius: 50%;
-            box-shadow: 0 0 5px rgba(0,0,0,0.5);
-        }
-        .wa-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.75rem;
-            color: #fda4af;
-        }
-        .wa-mic {
-            color: #00a884;
-            display: flex;
-            align-items: center;
-            gap: 2px;
-        }
+
 
         @media (max-width: 350px) {
             .envelope-container {
@@ -770,7 +679,7 @@
 
     <!-- AUDIO DE FUNDO -->
     <audio id="bg-music" loop preload="auto">
-        <source src="https://upload.wikimedia.org/wikipedia/commons/e/e4/Nocturne_in_E_flat_major%2C_Op._9_no._2.mp3" type="audio/mp3">
+        <source src="https://upload.wikimedia.org/wikipedia/commons/8/82/Nocturne_in_E_flat_major%2C_Op._9_no._2.mp3" type="audio/mp3">
     </audio>
 
     <!-- PLAYER DE MÚSICA FLUTUANTE -->
@@ -1053,53 +962,7 @@
                 </div>
             </section>
 
-            <!-- MENSAGEM DE VOZ (ESTILO WHATSAPP) -->
-            <section id="audio-mensagem" class="w-full max-w-4xl px-6 py-20 text-center relative z-20">
-                <h2 class="font-cursive text-4xl md:text-5xl text-rose-300 mb-6 reveal">Uma Mensagem para Você</h2>
-                <p class="text-gray-300 text-lg max-w-2xl mx-auto mb-12 reveal font-light">
-                    Gravei um recado especial. Aperte o play para escutar:
-                </p>
-                <div class="reveal">
-                    <!-- AUDIO LOCAL COM FALLBACK -->
-                    <audio id="voice-note" preload="auto">
-                        <source src="mensagem.mp3" type="audio/mp3">
-                        <!-- Fallback para a música de Chopin se mensagem.mp3 falhar -->
-                        <source src="https://upload.wikimedia.org/wikipedia/commons/e/e4/Nocturne_in_E_flat_major%2C_Op._9_no._2.mp3" type="audio/mp3">
-                    </audio>
-                    
-                    <div class="wa-player">
-                        <div class="wa-avatar">
-                            <!-- Letra D de Digs em formato elegante -->
-                            <span class="text-rose-100 font-bold text-lg select-none font-cursive">D</span>
-                        </div>
-                        <button id="wa-play-btn" class="wa-play-btn" onclick="toggleVoiceNote()" aria-label="Tocar Mensagem de Voz">
-                            <svg id="wa-play-icon" class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                            <svg id="wa-pause-icon" class="hidden w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-                        </button>
-                        <div class="wa-body">
-                            <!-- Barra de Progresso interativa -->
-                            <div class="wa-track" id="wa-track" onclick="seekVoiceNote(event)">
-                                <div class="wa-progress" id="wa-progress">
-                                    <div class="wa-pin"></div>
-                                </div>
-                            </div>
-                            <div class="wa-meta">
-                                <span id="wa-time" class="font-mono">0:00</span>
-                                <span class="wa-mic">
-                                    <!-- Microfone do WhatsApp -->
-                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                                        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3zm5 10a1 1 0 0 1-2 0 3 3 0 0 0-6 0 1 1 0 0 1-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 0 1 0 2h6a1 1 0 0 1 0-2h-2v-2.1a5 5 0 0 0 4-4.9z"/>
-                                    </svg>
-                                    <!-- Check azul -->
-                                    <svg class="w-4 h-4 text-blue-400 fill-current" viewBox="0 0 24 24">
-                                        <path d="M0.41 13.41L6 19L19.59 5.41L18.17 4L6 16.17L1.83 12L0.41 13.41M6 19l2.83-2.83l-2.83-2.83l-1.41 1.41l2.83 2.83L6 19Z"/>
-                                    </svg>
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
+
 
             <!-- CUPONS DE AMOR (RASPADINHAS) -->
             <section id="cupons" class="w-full max-w-5xl px-6 py-20 text-center relative z-20">
@@ -1648,71 +1511,7 @@
             }
         }
 
-        // WhatsApp Voice Player
-        const voiceNote = document.getElementById('voice-note');
-        const waPlayBtn = document.getElementById('wa-play-btn');
-        const waPlayIcon = document.getElementById('wa-play-icon');
-        const waPauseIcon = document.getElementById('wa-pause-icon');
-        const waProgress = document.getElementById('wa-progress');
-        const waTime = document.getElementById('wa-time');
-        const waTrack = document.getElementById('wa-track');
-        let waPlaying = false;
 
-        voiceNote.addEventListener('error', function(e) {
-            console.log("Erro ao carregar mensagem.mp3, usando fallback...", e);
-        }, true);
-
-        function toggleVoiceNote() {
-            if (waPlaying) {
-                voiceNote.pause();
-                waPlaying = false;
-                waPlayIcon.classList.remove('hidden');
-                waPauseIcon.classList.add('hidden');
-            } else {
-                if (musicPlaying) {
-                    toggleMusic(); // pausa a música de fundo
-                }
-                voiceNote.play().then(() => {
-                    waPlaying = true;
-                    waPlayIcon.classList.add('hidden');
-                    waPauseIcon.classList.remove('hidden');
-                }).catch(err => {
-                    console.log("Erro ao tocar áudio de voz: ", err);
-                });
-            }
-        }
-
-        voiceNote.addEventListener('timeupdate', () => {
-            if (voiceNote.duration) {
-                const pct = (voiceNote.currentTime / voiceNote.duration) * 100;
-                waProgress.style.width = pct + '%';
-                
-                const mins = Math.floor(voiceNote.currentTime / 60);
-                const secs = Math.floor(voiceNote.currentTime % 60);
-                waTime.innerText = mins + ':' + secs.toString().padStart(2, '0');
-            }
-        });
-
-        voiceNote.addEventListener('ended', () => {
-            waPlaying = false;
-            waPlayIcon.classList.remove('hidden');
-            waPauseIcon.classList.add('hidden');
-            waProgress.style.width = '0%';
-            waTime.innerText = '0:00';
-            
-            if (!musicPlaying) {
-                toggleMusic(); // retoma música de fundo
-            }
-        });
-
-        function seekVoiceNote(event) {
-            if (voiceNote.duration) {
-                const rect = waTrack.getBoundingClientRect();
-                const clickX = event.clientX - rect.left;
-                const pct = clickX / rect.width;
-                voiceNote.currentTime = pct * voiceNote.duration;
-            }
-        }
     </script>
 
     <!-- LIGHTBOX MODAL PARA FOTOS -->
