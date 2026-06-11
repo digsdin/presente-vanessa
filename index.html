@@ -190,9 +190,252 @@
         .img-fit {
             object-position: center;
         }
+
+        /* Player de Música Flutuante */
+        .music-player {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 40;
+            background: rgba(28, 8, 17, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(225, 29, 72, 0.3);
+            border-radius: 9999px;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateY(100px);
+            opacity: 0;
+        }
+        .music-player.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .music-player:hover {
+            border-color: rgba(225, 29, 72, 0.6);
+            box-shadow: 0 10px 30px rgba(225, 29, 72, 0.2);
+            background: rgba(28, 8, 17, 0.85);
+        }
+        .music-btn {
+            background: #e11d48;
+            color: white;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(225, 29, 72, 0.4);
+        }
+        .music-btn:hover {
+            transform: scale(1.1);
+            background: #f43f5e;
+        }
+        /* Ondas Sonoras Animadas */
+        .sound-wave {
+            display: flex;
+            align-items: flex-end;
+            gap: 3px;
+            height: 20px;
+            width: 25px;
+        }
+        .sound-bar {
+            width: 3px;
+            background-color: #fda4af;
+            border-radius: 3px;
+            height: 20%;
+            transition: height 0.3s ease;
+        }
+        .music-player.playing .sound-bar {
+            animation: bounce 0.8s ease-in-out infinite alternate;
+        }
+        .music-player.playing .sound-bar:nth-child(2) { animation-delay: 0.15s; }
+        .music-player.playing .sound-bar:nth-child(3) { animation-delay: 0.3s; }
+        .music-player.playing .sound-bar:nth-child(4) { animation-delay: 0.45s; }
+        @keyframes bounce {
+            0% { height: 20%; }
+            100% { height: 100%; }
+        }
+
+        /* Toque Mágico (Partículas) */
+        .magic-spark {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 1.5rem;
+            animation: sparkFloat 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+        @keyframes sparkFloat {
+            0% { transform: translate(-50%, -50%) scale(0.3) rotate(0deg); opacity: 1; }
+            50% { opacity: 1; }
+            100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.2) rotate(var(--rot)); opacity: 0; }
+        }
+
+        /* Raspadinhas */
+        .scratch-card-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        @media (min-width: 768px) {
+            .scratch-card-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        .scratch-card {
+            position: relative;
+            width: 100%;
+            height: 240px;
+            background: linear-gradient(135deg, #2e0818, #4c1d35);
+            border: 1px solid rgba(225, 29, 72, 0.2);
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+        .scratch-card-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            cursor: pointer;
+            touch-action: none;
+            border-radius: 20px;
+        }
+        .scratch-content {
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Lightbox */
+        .lightbox-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 3, 5, 0.9);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            padding: 20px;
+        }
+        .lightbox-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 70vh;
+            border-radius: 16px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            transform: scale(0.9);
+            transition: transform 0.4s ease;
+        }
+        .lightbox-modal.active .lightbox-content {
+            transform: scale(1);
+        }
+        .lightbox-caption {
+            color: #fce7f3;
+            margin-top: 20px;
+            max-width: 600px;
+            text-align: center;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            font-weight: 300;
+            padding: 0 10px;
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .lightbox-close:hover {
+            background: rgba(225, 29, 72, 0.8);
+            border-color: #e11d48;
+            transform: scale(1.1);
+        }
+
+        /* Estilo Carta Vintage */
+        .vintage-paper {
+            background: linear-gradient(to right, #fdf8f5 0%, #fffbf8 100%);
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6), inset 0 0 60px rgba(136, 19, 55, 0.05);
+            border: 1px solid #ebd5c8;
+            position: relative;
+            overflow: hidden;
+        }
+        .vintage-paper::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 6px;
+            background: linear-gradient(to right, #e11d48, #be123c, #fb7185);
+        }
+        .vintage-text {
+            color: #4a1d1d;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+        }
     </style>
 </head>
 <body>
+
+    <!-- AUDIO DE FUNDO -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="https://upload.wikimedia.org/wikipedia/commons/e/e4/Nocturne_in_E_flat_major%2C_Op._9_no._2.mp3" type="audio/mp3">
+    </audio>
+
+    <!-- PLAYER DE MÚSICA FLUTUANTE -->
+    <div id="music-control" class="music-player">
+        <div class="sound-wave">
+            <span class="sound-bar"></span>
+            <span class="sound-bar"></span>
+            <span class="sound-bar"></span>
+            <span class="sound-bar"></span>
+        </div>
+        <span class="text-xs text-rose-200 select-none font-medium tracking-wide">Chopin Nocturne</span>
+        <button id="music-toggle" class="music-btn" onclick="toggleMusic()" aria-label="Tocar/Pausar Música">
+            <svg id="play-icon" class="hidden w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="pause-icon" class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </button>
+    </div>
 
     <!-- INTRODUÇÃO (ENVELOPE) -->
     <div id="intro-screen">
@@ -247,23 +490,24 @@
             <!-- HISTÓRIA -->
             <section id="historia" class="w-full max-w-4xl px-6 py-20 text-center">
                 <h2 class="font-cursive text-4xl md:text-5xl text-rose-300 mb-10 reveal">Nossa história</h2>
-                <div class="glass-card p-8 md:p-12 rounded-3xl reveal relative text-left space-y-6">
-                    <p class="text-gray-300 leading-relaxed text-base md:text-lg font-light">
+                <div class="vintage-paper p-8 md:p-12 rounded-3xl reveal relative text-left space-y-6">
+                    <div class="absolute top-4 right-6 text-amor opacity-20 text-5xl font-cursive">Digs</div>
+                    <p class="vintage-text leading-relaxed text-base md:text-lg font-light">
                         Quando nos conhecemos, eu já sentia que havia algo especial entre nós — mas nem tudo foi fácil no começo. Tivemos nossos momentos de incerteza, de distância e de dúvida. Foram dias difíceis, em que precisamos aprender a confiar um no outro, a ter paciência e a escolher ficar, mesmo quando parecia mais simples desistir.
                     </p>
-                    <p class="text-gray-300 leading-relaxed text-base md:text-lg font-light">
+                    <p class="vintage-text leading-relaxed text-base md:text-lg font-light">
                         E foi justamente nesses momentos que nosso amor mostrou do que era feito. Superamos obstáculo após obstáculo — cada um nos tornou mais fortes, mais unidos e mais certos de que estávamos no caminho certo. Não foi sorte. Foi escolha, todos os dias.
                     </p>
-                    <p class="text-gray-300 leading-relaxed text-base md:text-lg font-light">
+                    <p class="vintage-text leading-relaxed text-base md:text-lg font-light">
                         Depois veio a maior surpresa da nossa vida: a gravidez do Gael. Lembro como ficamos sem palavras, com o coração acelerado e a cabeça cheia de emoções. Medo, alegria, incerteza e um amor imenso — tudo ao mesmo tempo. Mas enfrentamos aquilo juntos, de mãos dadas, e transformamos aquela surpresa no presente mais lindo que já recebemos.
                     </p>
-                    <p class="text-gray-300 leading-relaxed text-base md:text-lg font-light">
+                    <p class="vintage-text leading-relaxed text-base md:text-lg font-light">
                         Desde então, enfrentamos mais desafios do que eu poderia imaginar. Houve noites difíceis, decisões pesadas, cansaço e lágrimas. Mas em nenhum momento nosso amor deixou de prevalecer. Ele sempre esteve acima de qualquer adversidade — nos sustentou, nos curou e nos fez continuar.
                     </p>
-                    <p class="text-gray-300 leading-relaxed text-base md:text-lg font-light">
+                    <p class="vintage-text leading-relaxed text-base md:text-lg font-light">
                         Hoje, olho para nós e vejo uma família de verdade sendo construída: um lar cheio de amor, de risadas, de cuidado e de sonhos compartilhados. Você, eu e o Gael — três corações batendo no mesmo ritmo, crescendo juntos a cada dia.
                     </p>
-                    <p class="text-rose-200 leading-relaxed text-base md:text-lg font-light italic text-center pt-2">
+                    <p class="text-rose-900 leading-relaxed text-base md:text-lg font-semibold italic text-center pt-2">
                         E essa história está longe de acabar, Vanessa. Ainda vamos crescer, evoluir e construir muito mais — sempre juntos, sempre unidos. Eu não trocaria nenhum capítulo do que vivemos. Você é, e sempre será, o amor da minha vida.
                     </p>
                 </div>
@@ -307,6 +551,43 @@
                     <div class="foto-card reveal glass-card p-3 rounded-2xl border-blue-900/30" style="transition-delay: 300ms;">
                         <img src="dormindo.jpg" alt="Gael dormindo" class="w-full h-72 object-cover img-fit rounded-xl filter brightness-90 hover:brightness-110 transition-all">
                         <p class="font-cursive text-2xl mt-4 text-blue-200">Nossa paz</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CUPONS DE AMOR (RASPADINHAS) -->
+            <section id="cupons" class="w-full max-w-5xl px-6 py-20 text-center relative z-20">
+                <h2 class="font-cursive text-4xl md:text-5xl text-rose-300 mb-6 reveal">Cupons Especiais para Você</h2>
+                <p class="text-gray-300 text-lg max-w-2xl mx-auto mb-12 reveal font-light">
+                    Preparei pequenos presentes para nós. Use os dedos (ou o mouse) para raspar a tela e revelar o que tem por trás de cada um! ❤️
+                </p>
+                <div class="scratch-card-container">
+                    <!-- CUPOM 1 -->
+                    <div class="scratch-card glass-card">
+                        <div class="scratch-content">
+                            <span class="text-4xl mb-3">🕯️🍷</span>
+                            <h3 class="font-cursive text-2xl text-rose-200 font-bold mb-2">Jantar Romântico</h3>
+                            <p class="text-sm text-gray-300 font-light max-w-[200px]">Com direito a luz de velas, sua comida favorita e a minha melhor companhia!</p>
+                        </div>
+                        <canvas id="scratch-canvas-1" class="scratch-card-canvas"></canvas>
+                    </div>
+                    <!-- CUPOM 2 -->
+                    <div class="scratch-card glass-card">
+                        <div class="scratch-content">
+                            <span class="text-4xl mb-3">💆‍♀️✨</span>
+                            <h3 class="font-cursive text-2xl text-rose-200 font-bold mb-2">Dia de Massagem</h3>
+                            <p class="text-sm text-gray-300 font-light max-w-[200px]">Um dia relaxante com massagem caprichada feita por mim, banho quente e zero preocupações.</p>
+                        </div>
+                        <canvas id="scratch-canvas-2" class="scratch-card-canvas"></canvas>
+                    </div>
+                    <!-- CUPOM 3 -->
+                    <div class="scratch-card glass-card">
+                        <div class="scratch-content">
+                            <span class="text-4xl mb-3">🍿🎬</span>
+                            <h3 class="font-cursive text-2xl text-rose-200 font-bold mb-2">Cinema e Pipoca</h3>
+                            <p class="text-sm text-gray-300 font-light max-w-[200px]">Sessão de cinema em casa ou shopping com tudo pago, e o Gael com a vovó (vale-night!).</p>
+                        </div>
+                        <canvas id="scratch-canvas-3" class="scratch-card-canvas"></canvas>
                     </div>
                 </div>
             </section>
@@ -357,6 +638,12 @@
                 iniciarCoracoes();
                 verificarVisibilidade();
                 iniciarContador(); 
+                
+                // Inicia música de fundo
+                iniciarMusica();
+                
+                // Inicializa as raspadinhas
+                initScratchCards();
             }, 1800);
         }
 
@@ -422,6 +709,38 @@
         }
 
         // --- 5. Surpresa Final com Loading ---
+        let chuvaDeConfetesInterval;
+        function iniciarChuvaDeConfetes() {
+            chuvaDeConfetesInterval = setInterval(() => {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.innerText = Math.random() > 0.5 ? '❤️' : ['💖', '✨', '💕', '🌸'][Math.floor(Math.random() * 4)];
+                particle.style.fontSize = (Math.random() * 24 + 12) + 'px';
+                
+                const startX = Math.random() * window.innerWidth;
+                particle.style.left = startX + 'px';
+                particle.style.top = '-20px';
+                particle.style.position = 'fixed';
+                particle.style.zIndex = '99';
+                
+                const duration = Math.random() * 3 + 2; // 2s a 5s
+                particle.style.transition = `transform ${duration}s linear, opacity ${duration}s ease-in-out`;
+                
+                document.body.appendChild(particle);
+                
+                setTimeout(() => {
+                    const targetX = startX + (Math.random() - 0.5) * 200;
+                    const targetY = window.innerHeight + 50;
+                    particle.style.transform = `translate(${targetX - startX}px, ${targetY}px) rotate(${Math.random() * 720}deg)`;
+                    particle.style.opacity = '0';
+                }, 50);
+                
+                setTimeout(() => {
+                    particle.remove();
+                }, duration * 1000);
+            }, 120);
+        }
+
         function revelarSurpresa(event) {
             const finalContent = document.getElementById('final-content');
             const loadingSurpresa = document.getElementById('loading-surpresa');
@@ -469,6 +788,7 @@
                         mensagemFinal.classList.remove('hidden');
                         setTimeout(() => {
                             mensagemFinal.style.opacity = '1';
+                            iniciarChuvaDeConfetes();
                         }, 100);
                     }, 1000); // tempo do fade out do loading
                 }, 5000); // 5 segundos de suspense
@@ -491,6 +811,243 @@
                 setTimeout(() => particle.remove(), 1000);
             }
         }
+
+        // --- 6. Música de Fundo ---
+        const audio = document.getElementById('bg-music');
+        const musicControl = document.getElementById('music-control');
+        const playIcon = document.getElementById('play-icon');
+        const pauseIcon = document.getElementById('pause-icon');
+        let musicPlaying = false;
+
+        function iniciarMusica() {
+            audio.play().then(() => {
+                musicPlaying = true;
+                musicControl.classList.add('visible', 'playing');
+                playIcon.classList.add('hidden');
+                pauseIcon.classList.remove('hidden');
+            }).catch(err => {
+                console.log("Autoplay bloqueado ou falha ao tocar: ", err);
+                musicControl.classList.add('visible');
+                musicControl.classList.remove('playing');
+                playIcon.classList.remove('hidden');
+                pauseIcon.classList.add('hidden');
+            });
+        }
+
+        function toggleMusic() {
+            if (musicPlaying) {
+                audio.pause();
+                musicPlaying = false;
+                musicControl.classList.remove('playing');
+                playIcon.classList.remove('hidden');
+                pauseIcon.classList.add('hidden');
+            } else {
+                audio.play();
+                musicPlaying = true;
+                musicControl.classList.add('playing');
+                playIcon.classList.add('hidden');
+                pauseIcon.classList.remove('hidden');
+            }
+        }
+
+        // --- 7. Toque Mágico (Partículas) ---
+        document.addEventListener('click', function(e) {
+            if (e.target.tagName === 'BUTTON' || e.target.tagName === 'A' || e.target.tagName === 'CANVAS' || e.target.closest('.foto-card') || e.target.closest('.lightbox-content')) {
+                return;
+            }
+            criarParticulasToque(e.clientX, e.clientY);
+        });
+
+        document.addEventListener('touchstart', function(e) {
+            if (e.touches.length > 1) return;
+            const touch = e.touches[0];
+            if (touch.target.tagName === 'BUTTON' || touch.target.tagName === 'A' || touch.target.tagName === 'CANVAS' || touch.target.closest('.foto-card') || touch.target.closest('.lightbox-content')) {
+                return;
+            }
+            criarParticulasToque(touch.clientX, touch.clientY);
+        }, { passive: true });
+
+        function criarParticulasToque(x, y) {
+            const cores = ['#e11d48', '#fda4af', '#fff', '#f43f5e', '#ff007f'];
+            const icones = ['❤️', '💖', '✨', '💕', '⭐'];
+            
+            for (let i = 0; i < 6; i++) {
+                const spark = document.createElement('div');
+                spark.classList.add('magic-spark');
+                spark.innerText = icones[Math.floor(Math.random() * icones.length)];
+                spark.style.color = cores[Math.floor(Math.random() * cores.length)];
+                spark.style.left = x + 'px';
+                spark.style.top = y + 'px';
+                
+                const dx = (Math.random() - 0.5) * 120 + 'px';
+                const dy = (Math.random() - 0.7) * 120 - 40 + 'px';
+                const rot = (Math.random() * 360) + 'deg';
+                
+                spark.style.setProperty('--dx', dx);
+                spark.style.setProperty('--dy', dy);
+                spark.style.setProperty('--rot', rot);
+                
+                document.body.appendChild(spark);
+                setTimeout(() => spark.remove(), 1200);
+            }
+        }
+
+        // --- 8. Raspadinhas (Cupons) ---
+        function initScratchCards() {
+            const canvasIds = ['scratch-canvas-1', 'scratch-canvas-2', 'scratch-canvas-3'];
+            
+            canvasIds.forEach(id => {
+                const canvas = document.getElementById(id);
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                
+                function resizeCanvas() {
+                    const rect = canvas.getBoundingClientRect();
+                    canvas.width = rect.width;
+                    canvas.height = rect.height;
+                    desenharCobertura();
+                }
+                
+                function desenharCobertura() {
+                    const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+                    grad.addColorStop(0, '#8f94a3');
+                    grad.addColorStop(0.3, '#d3d6de');
+                    grad.addColorStop(0.5, '#a3a8b8');
+                    grad.addColorStop(0.7, '#d3d6de');
+                    grad.addColorStop(1, '#8f94a3');
+                    
+                    ctx.fillStyle = grad;
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    
+                    ctx.lineWidth = 4;
+                    ctx.strokeStyle = 'rgba(225, 29, 72, 0.4)';
+                    ctx.strokeRect(0, 0, canvas.width, canvas.height);
+                    
+                    ctx.font = '20px "Dancing Script", cursive, sans-serif';
+                    ctx.fillStyle = '#9f1239';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('Raspe com amor ❤️', canvas.width / 2, canvas.height / 2);
+                }
+                
+                resizeCanvas();
+                window.addEventListener('resize', () => {
+                    resizeCanvas();
+                });
+                
+                let isDrawing = false;
+                
+                function scratch(clientX, clientY) {
+                    const rect = canvas.getBoundingClientRect();
+                    const x = clientX - rect.left;
+                    const y = clientY - rect.top;
+                    
+                    ctx.globalCompositeOperation = 'destination-out';
+                    ctx.beginPath();
+                    ctx.arc(x, y, 22, 0, Math.PI * 2);
+                    ctx.fill();
+                    
+                    checkScratchPercentage();
+                }
+                
+                function checkScratchPercentage() {
+                    try {
+                        const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                        const pixels = imgData.data;
+                        let transparentCount = 0;
+                        
+                        for (let i = 0; i < pixels.length; i += 16) {
+                            if (pixels[i + 3] === 0) {
+                                transparentCount++;
+                            }
+                        }
+                        
+                        const totalCheckedPixels = pixels.length / 16;
+                        const percentage = (transparentCount / totalCheckedPixels) * 100;
+                        
+                        if (percentage > 55) {
+                            canvas.style.transition = 'opacity 0.6s ease';
+                            canvas.style.opacity = '0';
+                            setTimeout(() => {
+                                canvas.style.display = 'none';
+                            }, 600);
+                        }
+                    } catch (e) {
+                        console.error("Erro ao verificar raspagem: ", e);
+                    }
+                }
+                
+                canvas.addEventListener('mousedown', (e) => {
+                    isDrawing = true;
+                    scratch(e.clientX, e.clientY);
+                });
+                
+                canvas.addEventListener('mousemove', (e) => {
+                    if (!isDrawing) return;
+                    scratch(e.clientX, e.clientY);
+                });
+                
+                window.addEventListener('mouseup', () => {
+                    isDrawing = false;
+                });
+                
+                canvas.addEventListener('touchstart', (e) => {
+                    isDrawing = true;
+                    if (e.touches[0]) {
+                        scratch(e.touches[0].clientX, e.touches[0].clientY);
+                    }
+                }, { passive: true });
+                
+                canvas.addEventListener('touchmove', (e) => {
+                    if (!isDrawing) return;
+                    if (e.touches[0]) {
+                        scratch(e.touches[0].clientX, e.touches[0].clientY);
+                    }
+                }, { passive: true });
+                
+                canvas.addEventListener('touchend', () => {
+                    isDrawing = false;
+                });
+            });
+        }
+
+        // --- 9. Lightbox de Fotos ---
+        const lightbox = document.getElementById('photo-lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+
+        const legendasFotos = {
+            'juntos.jpg': '“Nós dois – O dia em que percebi que meu coração seria seu para sempre. Cada sorriso ao seu lado é o meu momento favorito do dia.”',
+            'vanessa.webp': '“Minha parceira – A mulher incrível que me apoia, sonha comigo e me inspira todos os dias. A melhor mãe que o Gael poderia ter.”',
+            'comendo.jpg': '“Nosso menino comendo – Aquela bagunça deliciosa que traz tanta vida e gargalhadas para o nosso lar!”',
+            'careta.jpg': '“Alegria da casa – O nosso sapeca fazendo careta. Ele puxou a sua luz e a sua capacidade de fazer qualquer dia cinza ficar colorido.”',
+            'dormindo.jpg': '“Nossa paz – Ver você e o Gael dormindo tranquilos é a minha definição mais sincera de paz, de lar e de felicidade.”'
+        };
+
+        document.querySelectorAll('.foto-card img').forEach(img => {
+            img.addEventListener('click', function(e) {
+                const srcParts = this.src.split('/');
+                const filename = srcParts[srcParts.length - 1];
+                
+                lightboxImg.src = this.src;
+                lightboxCaption.innerText = legendasFotos[filename] || this.alt;
+                
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
     </script>
+
+    <!-- LIGHTBOX MODAL PARA FOTOS -->
+    <div id="photo-lightbox" class="lightbox-modal" onclick="closeLightbox()">
+        <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+        <img id="lightbox-img" class="lightbox-content" src="" alt="Foto Ampliada" onclick="event.stopPropagation()">
+        <p id="lightbox-caption" class="lightbox-caption font-cursive text-2xl md:text-3xl"></p>
+    </div>
 </body>
 </html>
