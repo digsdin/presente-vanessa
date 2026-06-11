@@ -413,6 +413,347 @@
             font-family: 'Poppins', sans-serif;
             font-weight: 400;
         }
+
+        /* Linha do Tempo */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background: linear-gradient(to bottom, rgba(225, 29, 72, 0.1), #e11d48, rgba(225, 29, 72, 0.1));
+            top: 0; bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 10px rgba(225, 29, 72, 0.5);
+        }
+        .timeline-item {
+            position: relative;
+            width: 50%;
+            padding: 20px 40px;
+            box-sizing: border-box;
+        }
+        .timeline-item::after {
+            content: '❤️';
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            right: -12px;
+            top: 24px;
+            background: #0f0508;
+            border: 2px solid #e11d48;
+            border-radius: 50%;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            box-shadow: 0 0 8px #e11d48;
+            transition: all 0.3s ease;
+        }
+        .timeline-item:hover::after {
+            transform: scale(1.2);
+            background: #e11d48;
+            color: white;
+        }
+        .timeline-left {
+            left: 0;
+            text-align: right;
+        }
+        .timeline-right {
+            left: 50%;
+            text-align: left;
+        }
+        .timeline-right::after {
+            left: -12px;
+        }
+        .timeline-content {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(225, 29, 72, 0.15);
+            border-radius: 20px;
+            position: relative;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        .timeline-content:hover {
+            border-color: rgba(225, 29, 72, 0.4);
+            box-shadow: 0 10px 20px rgba(225, 29, 72, 0.1);
+            transform: translateY(-5px);
+        }
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 31px;
+            }
+            .timeline-item {
+                width: 100%;
+                padding-left: 55px;
+                padding-right: 20px;
+                text-align: left;
+            }
+            .timeline-item::after {
+                left: 19px !important;
+                right: auto;
+            }
+            .timeline-left {
+                left: 0;
+            }
+            .timeline-right {
+                left: 0;
+            }
+        }
+
+        /* Pote de Amor */
+        .jar-container {
+            position: relative;
+            width: 180px;
+            height: 240px;
+            cursor: pointer;
+            perspective: 1000px;
+            margin: 0 auto;
+        }
+        .jar-glass {
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.08);
+            border: 3px solid rgba(255, 255, 255, 0.25);
+            border-radius: 40px 40px 25px 25px;
+            box-shadow: inset 0 20px 30px rgba(255,255,255,0.15), 
+                        inset 0 -20px 30px rgba(0,0,0,0.4),
+                        0 15px 35px rgba(0,0,0,0.6);
+            backdrop-filter: blur(2px);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        .jar-lid {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 20px;
+            background: linear-gradient(to right, #8b5a2b, #cd853f, #8b5a2b);
+            border-radius: 8px;
+            border: 2px solid #5c3a21;
+            z-index: 11;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+        .jar-neck {
+            position: absolute;
+            top: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 3px solid rgba(255, 255, 255, 0.25);
+            border-right: 3px solid rgba(255, 255, 255, 0.25);
+            z-index: 10;
+        }
+        .jar-label {
+            position: absolute;
+            top: 55%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-3deg);
+            background: #fcf6e8;
+            color: #4a1d1d;
+            font-family: 'Dancing Script', cursive;
+            font-weight: bold;
+            font-size: 1.3rem;
+            padding: 8px 16px;
+            border-radius: 4px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3), inset 0 0 10px rgba(139,90,43,0.1);
+            border: 1px solid #d4c3a3;
+            width: 110px;
+            text-align: center;
+            z-index: 12;
+            pointer-events: none;
+        }
+        .jar-heart-particle {
+            position: absolute;
+            font-size: 1.2rem;
+            pointer-events: none;
+            opacity: 0.8;
+            animation: floatInJar 3s ease-in-out infinite alternate;
+        }
+        @keyframes floatInJar {
+            0% { transform: translateY(80px) scale(0.6) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.8; }
+            100% { transform: translateY(-40px) scale(1.1) rotate(360deg); opacity: 0; }
+        }
+        .jar-shake {
+            animation: shake 0.5s ease-in-out;
+        }
+        @keyframes shake {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            20%, 60% { transform: scale(1.05) rotate(-6deg); }
+            40%, 80% { transform: scale(1.05) rotate(6deg); }
+        }
+        /* Bilhete do Pote */
+        .paper-note-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 3, 5, 0.8);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            z-index: 110;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            padding: 20px;
+        }
+        .paper-note-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .paper-note {
+            background: #fffdf9;
+            color: #2b1108;
+            padding: 40px;
+            border-radius: 4px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            border: 1px solid #e8dec8;
+            position: relative;
+            transform: translateY(30px) rotate(-1deg);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            line-height: 1.5;
+            text-align: center;
+        }
+        .paper-note-modal.active .paper-note {
+            transform: translateY(0) rotate(1deg);
+        }
+        .paper-note::after {
+            content: '';
+            position: absolute;
+            bottom: 15px; right: 15px;
+            width: 40px; height: 40px;
+            background: rgba(225, 29, 72, 0.05);
+            border-radius: 50%;
+        }
+        .paper-note-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 1.8rem;
+            color: #8b5a2b;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: sans-serif;
+            font-weight: 300;
+        }
+        .paper-note-close:hover {
+            color: #e11d48;
+            transform: scale(1.1);
+        }
+
+        /* WhatsApp Player */
+        .wa-player {
+            max-width: 450px;
+            width: 100%;
+            margin: 0 auto;
+            background: #1f0b14;
+            border: 1px solid rgba(225, 29, 72, 0.25);
+            border-radius: 20px;
+            padding: 12px 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .wa-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #4e1428;
+            border: 1.5px solid #e11d48;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+        .wa-play-btn {
+            background: none;
+            border: none;
+            color: #e11d48;
+            cursor: pointer;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 32px;
+            height: 32px;
+            transition: transform 0.2s ease;
+        }
+        .wa-play-btn:hover {
+            transform: scale(1.1);
+        }
+        .wa-body {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .wa-track {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            position: relative;
+            cursor: pointer;
+        }
+        .wa-progress {
+            position: absolute;
+            top: 0; left: 0; height: 100%;
+            background: #00a884;
+            border-radius: 3px;
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+        .wa-pin {
+            position: absolute;
+            top: 50%;
+            right: 0;
+            transform: translate(50%, -50%);
+            width: 12px;
+            height: 12px;
+            background: #00a884;
+            border-radius: 50%;
+            box-shadow: 0 0 5px rgba(0,0,0,0.5);
+        }
+        .wa-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            color: #fda4af;
+        }
+        .wa-mic {
+            color: #00a884;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
         @media (max-width: 350px) {
             .envelope-container {
                 transform: scale(0.85);
@@ -523,6 +864,99 @@
                 </div>
             </section>
 
+            <!-- LINHA DO TEMPO INTERATIVA (NOSSOS MARCOS) -->
+            <section id="linha-tempo" class="w-full max-w-4xl px-6 py-20 text-center relative z-20">
+                <h2 class="font-cursive text-4xl md:text-5xl text-rose-300 mb-6 reveal">Nossa Jornada Juntos</h2>
+                <p class="text-gray-300 text-lg max-w-2xl mx-auto mb-12 reveal font-light">
+                    Cada passo que demos nos trouxe até aqui. Relembre alguns dos nossos momentos mais marcantes:
+                </p>
+                <div class="timeline">
+                    <!-- Item 1 -->
+                    <div class="timeline-item timeline-left reveal">
+                        <div class="timeline-content">
+                            <span class="text-amor text-sm font-semibold tracking-wider block mb-1">30 DE MAIO DE 2022</span>
+                            <h3 class="font-cursive text-2xl text-rose-100 font-medium mb-2">O Início de Tudo</h3>
+                            <p class="text-sm text-gray-400 font-light leading-relaxed">
+                                O dia oficial em que decidimos caminhar juntos. Nossos corações se encontraram e a nossa linda história começou a ser escrita.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Item 2 -->
+                    <div class="timeline-item timeline-right reveal" style="transition-delay: 100ms;">
+                        <div class="timeline-content">
+                            <span class="text-amor text-sm font-semibold tracking-wider block mb-1">FIM DE 2022</span>
+                            <h3 class="font-cursive text-2xl text-rose-100 font-medium mb-2">Escolhendo Ficar</h3>
+                            <p class="text-sm text-gray-400 font-light leading-relaxed">
+                                Enfrentamos incertezas, medos e distâncias no começo. Mas a cada obstáculo superado, nosso laço se fortaleceu e escolhemos ficar.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Item 3 -->
+                    <div class="timeline-item timeline-left reveal" style="transition-delay: 200ms;">
+                        <div class="timeline-content">
+                            <span class="text-amor text-sm font-semibold tracking-wider block mb-1">MARÇO DE 2023</span>
+                            <h3 class="font-cursive text-2xl text-rose-100 font-medium mb-2">A Grande Surpresa</h3>
+                            <p class="text-sm text-gray-400 font-light leading-relaxed">
+                                Nossos corações dispararam com a maior notícia de nossas vidas: você estava grávida! O Gael já era muito amado antes mesmo de nascer.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Item 4 -->
+                    <div class="timeline-item timeline-right reveal" style="transition-delay: 300ms;">
+                        <div class="timeline-content">
+                            <span class="text-amor text-sm font-semibold tracking-wider block mb-1">DEZEMBRO DE 2023</span>
+                            <h3 class="font-cursive text-2xl text-rose-100 font-medium mb-2">A Chegada do Gael</h3>
+                            <p class="text-sm text-gray-400 font-light leading-relaxed">
+                                Nosso maior presente veio ao mundo. O cansaço das noites em claro se dissolveu em orgulho e num amor inexplicável. Nos tornamos três.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Item 5 -->
+                    <div class="timeline-item timeline-left reveal" style="transition-delay: 400ms;">
+                        <div class="timeline-content">
+                            <span class="text-amor text-sm font-semibold tracking-wider block mb-1">HOJE & SEMPRE</span>
+                            <h3 class="font-cursive text-2xl text-rose-100 font-medium mb-2">Construindo o Nosso Lar</h3>
+                            <p class="text-sm text-gray-400 font-light leading-relaxed">
+                                Cada risada, cada desafio diário e cada sonho compartilhado. Você, eu e o Gael crescendo juntos como uma verdadeira família.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ESTATÍSTICAS DO AMOR -->
+            <section id="estatisticas" class="w-full max-w-4xl px-6 py-10 text-center relative z-20">
+                <div class="glass-card p-8 rounded-3xl reveal border-t border-amor/20">
+                    <h2 class="font-cursive text-3xl text-rose-200 mb-8">Nossa Vida em Números (Estimativa)</h2>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+                        <div class="p-4 bg-amor/5 rounded-2xl border border-amor/10">
+                            <div id="dias-juntos" class="text-3xl font-bold text-rose-100 font-mono text-shadow-sm">0</div>
+                            <div class="text-xs text-rose-300 uppercase tracking-widest mt-1 font-medium">Dias Juntos</div>
+                        </div>
+                        <div class="p-4 bg-amor/5 rounded-2xl border border-amor/10">
+                            <div class="text-3xl font-bold text-rose-100 font-mono">+1.400</div>
+                            <div class="text-xs text-rose-300 uppercase tracking-widest mt-1 font-medium">Cafés da Manhã juntos</div>
+                        </div>
+                        <div class="p-4 bg-amor/5 rounded-2xl border border-amor/10">
+                            <div class="text-3xl font-bold text-rose-100 font-mono">+2.900</div>
+                            <div class="text-xs text-rose-300 uppercase tracking-widest mt-1 font-medium">Mensagens de "Bom dia"</div>
+                        </div>
+                        <div class="p-4 bg-amor/5 rounded-2xl border border-amor/10">
+                            <div class="text-3xl font-bold text-rose-100 font-mono">+5.000</div>
+                            <div class="text-xs text-rose-300 uppercase tracking-widest mt-1 font-medium">Fraldas Trocadas do Gael</div>
+                        </div>
+                        <div class="p-4 bg-amor/5 rounded-2xl border border-amor/10">
+                            <div class="text-3xl font-bold text-rose-100 font-mono">87%</div>
+                            <div class="text-xs text-rose-300 uppercase tracking-widest mt-1 font-medium">Filmes que dormimos antes do fim</div>
+                        </div>
+                        <div class="p-4 bg-amor/5 rounded-2xl border border-amor/10">
+                            <div class="text-3xl font-bold text-rose-100 font-mono text-rose-400">Infinito</div>
+                            <div class="text-xs text-rose-300 uppercase tracking-widest mt-1 font-medium">Amor acumulado</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             <!-- FOTOS: EU E VOCÊ (2 FOTOS) -->
             <section id="nos" class="w-full max-w-4xl px-6 py-20 text-center">
                 <h2 class="font-cursive text-4xl md:text-5xl text-rose-300 mb-12 reveal">Eu e Você</h2>
@@ -542,6 +976,29 @@
                             <img src="vanessa.webp" alt="Minha parceira" class="relative z-10 max-w-full max-h-full object-contain rounded-xl filter brightness-90 hover:brightness-110 transition-all">
                         </div>
                         <p class="font-cursive text-3xl mt-4 text-rose-200">Minha parceira</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- POTE DE AMOR (BILHETES SURPRESA) -->
+            <section id="pote-amor-secao" class="w-full max-w-4xl px-6 py-20 text-center relative z-20">
+                <h2 class="font-cursive text-4xl md:text-5xl text-rose-300 mb-6 reveal">Pote dos Nossos Sentimentos</h2>
+                <p class="text-gray-300 text-lg max-w-2xl mx-auto mb-12 reveal font-light">
+                    Dentro deste pote virtual guardei alguns dos meus motivos para te amar. Dê um toque no pote para retirar um bilhete surpresa! ❤️
+                </p>
+                <div class="reveal">
+                    <div class="jar-container" id="love-jar" onclick="abrirPoteAmor()">
+                        <div class="jar-lid"></div>
+                        <div class="jar-neck"></div>
+                        <div class="jar-glass">
+                            <!-- Corações flutuando dentro -->
+                            <div class="jar-heart-particle" style="left: 20%; animation-delay: 0s;">❤️</div>
+                            <div class="jar-heart-particle" style="left: 45%; animation-delay: 0.8s; animation-duration: 2.5s;">💖</div>
+                            <div class="jar-heart-particle" style="left: 70%; animation-delay: 0.3s; animation-duration: 3.5s;">💕</div>
+                            <div class="jar-heart-particle" style="left: 30%; animation-delay: 1.2s; animation-duration: 2.8s;">✨</div>
+                            <div class="jar-heart-particle" style="left: 60%; animation-delay: 1.8s;">❤️</div>
+                        </div>
+                        <div class="jar-label">Para Vanessa</div>
                     </div>
                 </div>
             </section>
@@ -576,6 +1033,70 @@
                             <img src="dormindo.jpg" alt="Gael dormindo" class="relative z-10 max-w-full max-h-full object-contain rounded-xl filter brightness-90 hover:brightness-110 transition-all">
                         </div>
                         <p class="font-cursive text-2xl mt-4 text-blue-200">Nossa paz</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- O RECADINHO DO GAEL -->
+            <section id="recadinho-gael" class="w-full max-w-4xl px-6 py-20 text-center relative z-20">
+                <div class="glass-card p-8 md:p-12 rounded-3xl reveal relative border-2 border-blue-400/20 max-w-2xl mx-auto" style="background: rgba(30, 41, 59, 0.2);">
+                    <!-- Coração decorativo -->
+                    <div class="flex justify-center mb-6">
+                        <svg class="w-16 h-16 text-blue-300 fill-current opacity-80" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-cursive text-3xl text-blue-200 mb-4">Um recado do Gael para você...</h3>
+                    <p class="font-cursive text-2xl text-blue-100 font-light leading-relaxed italic">
+                        "Mamãe, você é a melhor do mundo inteiro! Eu amo quando você canta para mim, amo o seu abraço bem apertado e quentinho, e amo fazer caretas e bagunça com você. Obrigado por cuidar tão bem de mim e por me dar tanto carinho todos os dias. Um beijo bem grande do seu bebê, Gael!" 👶🍼💙
+                    </p>
+                </div>
+            </section>
+
+            <!-- MENSAGEM DE VOZ (ESTILO WHATSAPP) -->
+            <section id="audio-mensagem" class="w-full max-w-4xl px-6 py-20 text-center relative z-20">
+                <h2 class="font-cursive text-4xl md:text-5xl text-rose-300 mb-6 reveal">Uma Mensagem para Você</h2>
+                <p class="text-gray-300 text-lg max-w-2xl mx-auto mb-12 reveal font-light">
+                    Gravei um recado especial. Aperte o play para escutar:
+                </p>
+                <div class="reveal">
+                    <!-- AUDIO LOCAL COM FALLBACK -->
+                    <audio id="voice-note" preload="auto">
+                        <source src="mensagem.mp3" type="audio/mp3">
+                        <!-- Fallback para a música de Chopin se mensagem.mp3 falhar -->
+                        <source src="https://upload.wikimedia.org/wikipedia/commons/e/e4/Nocturne_in_E_flat_major%2C_Op._9_no._2.mp3" type="audio/mp3">
+                    </audio>
+                    
+                    <div class="wa-player">
+                        <div class="wa-avatar">
+                            <!-- Letra D de Digs em formato elegante -->
+                            <span class="text-rose-100 font-bold text-lg select-none font-cursive">D</span>
+                        </div>
+                        <button id="wa-play-btn" class="wa-play-btn" onclick="toggleVoiceNote()" aria-label="Tocar Mensagem de Voz">
+                            <svg id="wa-play-icon" class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            <svg id="wa-pause-icon" class="hidden w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                        </button>
+                        <div class="wa-body">
+                            <!-- Barra de Progresso interativa -->
+                            <div class="wa-track" id="wa-track" onclick="seekVoiceNote(event)">
+                                <div class="wa-progress" id="wa-progress">
+                                    <div class="wa-pin"></div>
+                                </div>
+                            </div>
+                            <div class="wa-meta">
+                                <span id="wa-time" class="font-mono">0:00</span>
+                                <span class="wa-mic">
+                                    <!-- Microfone do WhatsApp -->
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3zm5 10a1 1 0 0 1-2 0 3 3 0 0 0-6 0 1 1 0 0 1-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 0 1 0 2h6a1 1 0 0 1 0-2h-2v-2.1a5 5 0 0 0 4-4.9z"/>
+                                    </svg>
+                                    <!-- Check azul -->
+                                    <svg class="w-4 h-4 text-blue-400 fill-current" viewBox="0 0 24 24">
+                                        <path d="M0.41 13.41L6 19L19.59 5.41L18.17 4L6 16.17L1.83 12L0.41 13.41M6 19l2.83-2.83l-2.83-2.83l-1.41 1.41l2.83 2.83L6 19Z"/>
+                                    </svg>
+                                </span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -1070,6 +1591,128 @@
             lightbox.classList.remove('active');
             document.body.style.overflow = '';
         }
+
+        // --- 10. Atualizações Adicionais de Surpresas ---
+        
+        // Inicializa estatísticas dinâmicas
+        atualizarDiasJuntos();
+
+        function atualizarDiasJuntos() {
+            const dataInicio = new Date(2022, 4, 30); // 30/MAIO/2022
+            const hoje = new Date();
+            const diffTime = Math.abs(hoje - dataInicio);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            const elem = document.getElementById('dias-juntos');
+            if (elem) elem.innerText = diffDays;
+        }
+
+        // Pote de Amor
+        const motivosAmor = [
+            "Amo a sua força e a sua determinação em tudo o que faz.",
+            "Amo a forma como você cuida e dá carinho infinito ao nosso Gael.",
+            "Amo o seu sorriso que ilumina qualquer dia difícil meu.",
+            "Amo ver você rindo das minhas piadas bobas e me dando corda.",
+            "Amo o seu abraço apertado que é o meu maior porto seguro.",
+            "Amo a cumplicidade que construímos ao longo desse tempo juntos.",
+            "Amo o fato de você ser minha parceira e minha melhor amiga.",
+            "Amo planejar o nosso futuro e ver nossos sonhos virando realidade.",
+            "Amo o carinho, o cafuné e a paz que você me traz todos os dias.",
+            "Amo a nossa família e a forma linda como a construímos, passo a passo."
+        ];
+
+        function abrirPoteAmor() {
+            const jar = document.getElementById('love-jar');
+            if (jar) {
+                jar.classList.add('jar-shake');
+                setTimeout(() => jar.classList.remove('jar-shake'), 500);
+            }
+            
+            const idx = Math.floor(Math.random() * motivosAmor.length);
+            const noteText = document.getElementById('paper-note-text');
+            if (noteText) noteText.innerText = motivosAmor[idx];
+            
+            const modal = document.getElementById('paper-note-modal');
+            if (modal) {
+                setTimeout(() => {
+                    modal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                }, 300);
+            }
+        }
+
+        function fecharPoteAmor() {
+            const modal = document.getElementById('paper-note-modal');
+            if (modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+
+        // WhatsApp Voice Player
+        const voiceNote = document.getElementById('voice-note');
+        const waPlayBtn = document.getElementById('wa-play-btn');
+        const waPlayIcon = document.getElementById('wa-play-icon');
+        const waPauseIcon = document.getElementById('wa-pause-icon');
+        const waProgress = document.getElementById('wa-progress');
+        const waTime = document.getElementById('wa-time');
+        const waTrack = document.getElementById('wa-track');
+        let waPlaying = false;
+
+        voiceNote.addEventListener('error', function(e) {
+            console.log("Erro ao carregar mensagem.mp3, usando fallback...", e);
+        }, true);
+
+        function toggleVoiceNote() {
+            if (waPlaying) {
+                voiceNote.pause();
+                waPlaying = false;
+                waPlayIcon.classList.remove('hidden');
+                waPauseIcon.classList.add('hidden');
+            } else {
+                if (musicPlaying) {
+                    toggleMusic(); // pausa a música de fundo
+                }
+                voiceNote.play().then(() => {
+                    waPlaying = true;
+                    waPlayIcon.classList.add('hidden');
+                    waPauseIcon.classList.remove('hidden');
+                }).catch(err => {
+                    console.log("Erro ao tocar áudio de voz: ", err);
+                });
+            }
+        }
+
+        voiceNote.addEventListener('timeupdate', () => {
+            if (voiceNote.duration) {
+                const pct = (voiceNote.currentTime / voiceNote.duration) * 100;
+                waProgress.style.width = pct + '%';
+                
+                const mins = Math.floor(voiceNote.currentTime / 60);
+                const secs = Math.floor(voiceNote.currentTime % 60);
+                waTime.innerText = mins + ':' + secs.toString().padStart(2, '0');
+            }
+        });
+
+        voiceNote.addEventListener('ended', () => {
+            waPlaying = false;
+            waPlayIcon.classList.remove('hidden');
+            waPauseIcon.classList.add('hidden');
+            waProgress.style.width = '0%';
+            waTime.innerText = '0:00';
+            
+            if (!musicPlaying) {
+                toggleMusic(); // retoma música de fundo
+            }
+        });
+
+        function seekVoiceNote(event) {
+            if (voiceNote.duration) {
+                const rect = waTrack.getBoundingClientRect();
+                const clickX = event.clientX - rect.left;
+                const pct = clickX / rect.width;
+                voiceNote.currentTime = pct * voiceNote.duration;
+            }
+        }
     </script>
 
     <!-- LIGHTBOX MODAL PARA FOTOS -->
@@ -1077,6 +1720,14 @@
         <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
         <img id="lightbox-img" class="lightbox-content" src="" alt="Foto Ampliada" onclick="event.stopPropagation()">
         <p id="lightbox-caption" class="lightbox-caption font-cursive text-2xl md:text-3xl"></p>
+    </div>
+
+    <!-- POTE DE AMOR MODAL -->
+    <div id="paper-note-modal" class="paper-note-modal" onclick="fecharPoteAmor()">
+        <div class="paper-note" onclick="event.stopPropagation()">
+            <span class="paper-note-close" onclick="fecharPoteAmor()">&times;</span>
+            <p id="paper-note-text"></p>
+        </div>
     </div>
 </body>
 </html>
